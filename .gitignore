@@ -12,6 +12,7 @@ __pycache__/
 *.pyo
 *.pyd
 *.py
+!generate_1x_economy.py
 *.fish
 .pytest_cache/
 .venv/

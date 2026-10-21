@@ -93,6 +93,13 @@ jobs:
             cp -a "$dir"/. "$dest_dir"/
           done
 
+          # Structure 10x Prices pack (optional original pricing from xv25ddd)
+          mkdir -p "dist/prices_10x/Frontier Pilot Simulator_Data/StreamingAssets/Descriptions/Native/Ships"
+          cp -a "dist/overhaul/Frontier Pilot Simulator_Data/StreamingAssets/Descriptions/Native/Ships/." "dist/prices_10x/Frontier Pilot Simulator_Data/StreamingAssets/Descriptions/Native/Ships/"
+
+          # Convert dist/overhaul Ships to 1x normal vanilla-scale pricing
+          python3 generate_1x_economy.py --input "dist/overhaul/Frontier Pilot Simulator_Data/StreamingAssets/Descriptions/Native/Ships" --output "dist/overhaul/Frontier Pilot Simulator_Data/StreamingAssets/Descriptions/Native/Ships"
+
       - name: Package Assets
         run: |
           cd dist/core
@@ -101,19 +108,23 @@ jobs:
           zip -r ../../FPS_QoL.zip *
           cd ../overhaul
           zip -r ../../FPS_Overhaul.zip *
+          cd ../prices_10x
+          zip -r ../../FPS_10xPrices.zip *
           cd ../unknown_overrides
           zip -r ../../FPS_UnknownOverrides.zip *
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          body_path: .github/release_notes.md
           files: |
             FPS_Core.zip
             FPS_QoL.zip
             FPS_Overhaul.zip
+            FPS_10xPrices.zip
             FPS_UnknownOverrides.zip
           tag_name: ${{ github.event.inputs.tag_name || github.ref_name }}
-          draft: false
+          draft: true
           prerelease: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

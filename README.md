@@ -24,16 +24,17 @@ To run the BepInEx mods you need BepInEx 5 installed.
 
 Download the release zip files from the [Releases page](https://github.com/1-WT-1/FrontierPilotSimulatorMod/releases).
 
-There are four separate packs — install what you want:
+There are separate modular packs — install what you want:
 
 | Pack | Contents | Required |
 |---|---|---|
 | `FPS_Core.zip` | ModSettingsCore + Localization | Yes, if using any other pack |
 | `FPS_QoL.zip` | Flight assist plugins | No |
-| `FPS_Overhaul.zip` | Economy/ship rebalance + damage mods | No |
+| `FPS_Overhaul.zip` | Ships, 28 new upgrades, cargo/flight tuning, damage & malfunctions | No |
+| `FPS_10xPrices.zip` | 10x ship & upgrade pricing override (original overhaul tuning by xv25ddd) | No (requires Overhaul) |
 | `FPS_UnknownOverrides.zip` | Unverified vanilla edits (Camera/Targets/Triggers) | No — experimental |
 
-Extract each zip directly into the game's root directory. If you install both QoL and Overhaul, install QoL first.
+Extract each zip directly into the game's root directory. If you install both QoL and Overhaul, install QoL first. If using `FPS_10xPrices.zip`, extract it after `FPS_Overhaul.zip`.
 
 ---
 
@@ -55,13 +56,19 @@ Extract each zip directly into the game's root directory. If you install both Qo
 
 ## Overhaul (`FPS_Overhaul.zip`)
 
-### Price Balance
+Ships, upgrades, cargo capacities, flight tuning, and damage systems. By default, ships and upgrades use standard vanilla-aligned prices.
+
+### 10x Prices Add-on (`FPS_10xPrices.zip`)
+
+Optional package restoring the original pricing from xv25ddd:
 
 * **10x Cost Adjustments**: Upgrade and ship prices are increased by **10x** across the board.
 * **Ship Prices (including default gear)**:
   * **Scarab**: **330,000**
   * **Ox**: **2,136,000**
   * **Ballena**: **3,000,000**
+
+*To use, extract over the game directory after installing `FPS_Overhaul.zip`.*
 
 ### Ship Tuning
 
