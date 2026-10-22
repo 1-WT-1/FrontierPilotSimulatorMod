@@ -68,7 +68,7 @@ jobs:
 
           # Native folders - drop a marker file to control which pack a folder ends up in.
           # .destname overrides the folder name in the zip (e.g. ShipsVTOLFix -> Ships).
-          find . -mindepth 2 -maxdepth 2 -type f \( -name ".qol" -o -name ".overhaul" -o -name ".core" -o -name ".unknown" \) 2>/dev/null | while read marker; do
+          find . -mindepth 2 -type f \( -name ".qol" -o -name ".overhaul" -o -name ".core" -o -name ".unknown" \) 2>/dev/null | while read marker; do
             dir=$(dirname "$marker" | sed 's|^\./||')
             marker_name=$(basename "$marker")
             
@@ -83,7 +83,7 @@ jobs:
             esac
             
             if [ -f "$dir/.destname" ]; then
-              dest_name=$(cat "$dir/.destname") # e.g. ShipsVTOLFix -> Ships
+              dest_name=$(tr -d '\r' < "$dir/.destname") # e.g. ShipsVTOLFix -> Ships
             else
               dest_name="$dir"
             fi
